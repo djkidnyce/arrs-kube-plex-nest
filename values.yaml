@@ -79,7 +79,7 @@ nas:
 # each with its own config PVC and its own claim, all serving the same media
 # share. External ports: plex-0 → basePort, plex-1 → basePort+1, etc.
 plex:
-  image: "lscr.io/linuxserver/plex:1.43.5.11079-b3b13e506-ls332@sha256:d6e045dac4ea2ccb94e0aa4441e02dbec9c9d306d650814eb33d20ad497a2107"
+  image: "lscr.io/linuxserver/plex:1.43.6.11212-fa660d0cd-ls336@sha256:1e9b3d440cae2c514a0d59d75171d49596f2da40acb013a1dd364155b8060574"
   basePort: 32400
   replicas: 2
   configStorageSize: "10Gi"   # per-replica; plex-config-plex-0, plex-config-plex-1
@@ -183,7 +183,7 @@ initImage: "docker.io/library/busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d
 
 # ── SABnzbd ───────────────────────────────────────────────────────────────────
 sabnzbd:
-  image: "lscr.io/linuxserver/sabnzbd:5.1.3-ls281@sha256:b356d0a9b22db584e9005364ec4e752dfc081ce501b7145e9a5c0bb38e4d1ba4"
+  image: "lscr.io/linuxserver/sabnzbd:5.1.3-ls284@sha256:a3f7aef32b8c534b85ebe4880423c2c9d783f0b23be8402c6c9593779bf44b52"
   port: 8080
 
   # SABnzbd rewrites sabnzbd.ini from memory on shutdown, so any edit made to
@@ -244,7 +244,7 @@ autowire:
 # ── *arr stack ────────────────────────────────────────────────────────────────
 sonarr:
   enabled: true
-  image: "lscr.io/linuxserver/sonarr:4.0.20.3014-ls5@sha256:c7d1df25e428da6c9ace05daea0d34e59522978a3843ea1944812f855af4086c"
+  image: "lscr.io/linuxserver/sonarr:4.0.20.3014-ls8@sha256:8f4571cb63ab8f187723a0aa23c9346f5d12b85352e864267e1885ccbafca535"
   port: 8989
   configStorageSize: "5Gi"
   resources:
@@ -257,7 +257,7 @@ sonarr:
 
 radarr:
   enabled: true
-  image: "lscr.io/linuxserver/radarr:7.0.3.10918-ls328@sha256:044788f5508b7f67a3e0368cdd142c77c4d4cd5aec2efaba53e1a68b6b6231e7"
+  image: "lscr.io/linuxserver/radarr:7.0.3.10918-ls330@sha256:aadd795db4c32fd8a94afce373491d37e8030a1c876b845b5eb37f18e79b9bda"
   port: 7878
   configStorageSize: "5Gi"
   resources:
@@ -270,7 +270,7 @@ radarr:
 
 lidarr:
   enabled: true
-  image: "lscr.io/linuxserver/lidarr:3.1.6.5079-ls48@sha256:a91ef0642c15c9bd7c4260fee98fa99972c61601e37c8a96411d6a9cf0e9ad40"
+  image: "lscr.io/linuxserver/lidarr:3.1.6.5079-ls51@sha256:3f8b3852b29be71c5cc3d070350d9993931323c96d0fadfbc64235794b3fc1af"
   port: 8686
   configStorageSize: "5Gi"
   resources:
@@ -313,7 +313,7 @@ seerr:
 
 tautulli:
   enabled: true
-  image: "lscr.io/linuxserver/tautulli:v2.19.1-ls252@sha256:5e8f80cc18f03c606a3567c8a9b37d80812ed8017d2e2f8ff2e2a91b54a3aef1"
+  image: "lscr.io/linuxserver/tautulli:v2.19.1-ls254@sha256:aad25773db17a9e6d8866278995db03f1d6616774e43c23160ca1ec5e60b9a58"
   port: 8181
   configStorageSize: "5Gi"
   resources:
@@ -378,7 +378,7 @@ backup:
 # separately (pg_dump) if you rely on it.
 dispatcharr:
   enabled: false
-  image: "ghcr.io/dispatcharr/dispatcharr:0.33.0@sha256:96bc548978c68e684677da7895692eeeefb7f0b2edfa38311dac2b702c61d236"
+  image: "ghcr.io/dispatcharr/dispatcharr:0.34.1@sha256:3716ebb0aba133fe8b3d311505dc49966b7fddff742d9ab710ccd19d04658195"
   port: 9191
   dataStorageSize: "10Gi"
   logLevel: "info"
@@ -393,7 +393,7 @@ dispatcharr:
 # ── AudiobookShelf ────────────────────────────────────────────────────────────
 audiobookshelf:
   enabled: false
-  image: "ghcr.io/advplyr/audiobookshelf:2.37.2@sha256:b897c33f05972fb1bf484f7487bc878fa91ec8691335c1db6e2929c3a7658efa"
+  image: "ghcr.io/advplyr/audiobookshelf:2.38.0@sha256:60064c23f32fd9099fd39e82c5132c51701d1221135bbca04cd099b589e1edc3"
   port: 13378
   configStorageSize: "5Gi"          # SQLite database
   metadataStorageSize: "10Gi"       # covers, author images, backups
@@ -429,7 +429,7 @@ whisparr:
 # build. Standalone: configure indexers + SABnzbd in its own web UI.
 lazylibrarian:
   enabled: false
-  image: "lscr.io/linuxserver/lazylibrarian:version-c7d6bc6b@sha256:9b6ec477eef3d688067ce58f6957d11de91e9b576b99c8b83848103f7ebb4e2a"
+  image: "lscr.io/linuxserver/lazylibrarian:version-632de0cd@sha256:eaf1f4d7ded2cd124ff91827a7c9973f8bd209c9972f8781538eb831717c20fd"
   port: 5299
   configStorageSize: "5Gi"          # SQLite database
   resources:
@@ -443,7 +443,7 @@ lazylibrarian:
 # ── ClamAV antivirus scanning ─────────────────────────────────────────────────
 clamav:
   enabled: true
-  image: "docker.io/clamav/clamav:1.5.4@sha256:7054e3f34308c384ea43cd786ea17abf899bd44af40af9f1b099853d7a5c214e"
+  image: "docker.io/clamav/clamav:1.5.5@sha256:cc5dfc094ba3afcec914ce00a860e9263d24ac6625131fc69c943cdd2bae5f56"
   definitionsStorageSize: "2Gi"
   maxFileSize: "500M"
 

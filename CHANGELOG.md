@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.5.2
+- Security: ClamAV 1.5.5, a security release that fixes 10 vulnerabilities affecting 1.5.4 and earlier (ClamAV blog, Nov 18 2026)
+- Bump Plex 1.43.6.11212-fa660d0cd-ls336, Dispatcharr 0.34.1, AudiobookShelf 2.38.0, LazyLibrarian version-632de0cd
+- Image rebuilds only: Sonarr 4.0.20.3014-ls8, Radarr 7.0.3.10918-ls330, Lidarr 3.1.6.5079-ls51, Tautulli v2.19.1-ls254, SABnzbd 5.1.3-ls284
+- Held: Prowlarr stays on 2.7.0.5723-ls168 (3.1.0 is a major version, upgrade separately after a backup); Whisparr stays on v3-3.0.0.400 (v3 is upstream beta)
+- Current: gluetun v3.41.3, Seerr v3.5.2, curl 8.23.0, busybox 1.38.0, python 3.13.18-alpine
+- Every pin remains tag@sha256 using the multi arch index digest
+
 ## v1.5.1
 - Security: pin ClamAV to 1.5.4 (was the floating 1.5 tag), which fixes CVE-2026-20337, CVE-2026-20338, CVE-2026-20339, CVE-2026-20345, CVE-2026-20346 and CVE-2026-20347
 - Security relevant base images: curl 8.23.0, busybox 1.38.0, python 3.13.18-alpine (now pinned to the patch release)
