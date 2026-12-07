@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.5.3
+- Prowlarr 3.1.0.5799-ls171 (major version, up from 2.7.0.5723-ls168). Upstream moves to .NET 10; no breaking changes listed in the release notes. Tested in place upgrade from 2.7.0 on the same config: health probe, API key, application sync and the deploy.sh auto wire calls all work; memory stays near 120 MiB. Database migration is forward only, back up first
+- Held: Whisparr stays on v3-3.0.0.400 (v3 is upstream beta)
+
 ## v1.5.2
 - Security: ClamAV 1.5.5, a security release that fixes 10 vulnerabilities affecting 1.5.4 and earlier (ClamAV blog, Nov 18 2026)
 - Bump Plex 1.43.6.11212-fa660d0cd-ls336, Dispatcharr 0.34.1, AudiobookShelf 2.38.0, LazyLibrarian version-632de0cd
